@@ -1,52 +1,88 @@
 <!DOCTYPE html>
-<html lang='pt-br'>
+<html lang="pt-br">
 <head>
-  <meta charset='utf-8'>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Oráculo virtual para tiragem de cartas e insights sobre a jornada psicológica.">
   <title>O Diário Místico - Oráculo Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <script src="oraculo.js" defer></script>
 </head>
 <body>
   <header>
     <h1>O Diário Místico</h1>
     <p>Uma jornada pelo inconsciente coletivo através do Tarot e da Psicologia Analítica.</p>
   </header>
+
   <nav>
     <ul>
-      <li><a href='index.html'>Início</a></li>
-      <li><a href='catalogo.html'>Catálogo de Arquétipos</a></li>
-      <li><a href='metodos.html'>Métodos de Tiragem</a></li>
-      <li><a href='tiragem.html'>Oráculo Virtual</a></li>
-      <li><a href='inscricao.html'>Inscreva-se no Grupo de Estudos</a></li>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="catalogo.html">Catálogo de Arquétipos</a></li>
+      <li><a href="metodos.html">Métodos de Tiragem</a></li>
+      <li><a href="tiragem.html" class="ativo">Oráculo Virtual</a></li>
+      <li><a href="inscricao.html">Inscreva-se no Grupo de Estudos</a></li>
     </ul>
   </nav>
-
-  <hr>
 
   <main>
     <section>
       <h2>Oráculo Virtual</h2>
-      <p>Realize uma tiragem virtual e descubra insights sobre sua jornada psicológica.</p>
+      <p>Realize uma tiragem virtual e utilize os arquétipos das cartas como espelhos para sua reflexão psicológica.</p>
     </section>
 
-    <section>
+    <section class="sem-impressao">
       <h3>Preparação para a Leitura</h3>
-      <p>Dê o play abaixo para ouvir uma frequência relaxante enquanto se concentra na tiragem.</p>
+      <p>Dê o play abaixo para ouvir uma frequência relaxante enquanto se concentra na sua questão.</p>
       <audio controls>
         <source src="audio.mp3" type="audio/mpeg">
         Seu navegador não suporta o elemento de áudio.
       </audio>
     </section>
 
-    <section>
-      <h3>Em breve!</h3>
-      <p>Estamos trabalhando para trazer essa funcionalidade em breve!</p>
+    <section id="oraculo">
+      <h2>Realize sua Tiragem</h2>
+
+      <form id="form-oraculo" class="sem-impressao" novalidate>
+        <div class="campo">
+          <label for="intencao">Qual questão ou reflexão você traz para a mesa?</label>
+          <input
+            type="text"
+            id="intencao"
+            name="intencao"
+            placeholder="Ex: O que preciso observar no meu momento atual?"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="metodo">Escolha o método de tiragem:</label>
+          <select id="metodo" name="metodo" required>
+            <option value="">Selecione um método...</option>
+            <option value="1">Tiragem Simples (1 carta — Insight do momento)</option>
+            <option value="3">A Tríade Psíquica (3 cartas — Sombra, Ego e Self)</option>
+          </select>
+        </div>
+
+        <p id="mensagem-erro" class="mensagem-erro" role="alert" aria-live="polite"></p>
+
+        <div class="botoes-form">
+          <button type="submit" id="btn-preparar">Embaralhar e Preparar Mesa</button>
+          <button type="button" id="btn-reiniciar" class="btn-secundario">Nova Tiragem</button>
+        </div>
+      </form>
+
+      <div id="status-leitura" class="status-leitura" aria-live="polite"></div>
+
+      <!-- Mesa com as cartas viradas para o visitante escolher -->
+      <div id="mesa-cartas" class="mesa-cartas sem-impressao"></div>
+
+      <!-- Resultado final com as cartas reveladas -->
+      <div id="resultado-tiragem" class="resultado-tiragem"></div>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Psicologia Analítica & Tarot. Todos os direitos reservados. Desenvolvido por Marta, para a disciplina de Introdução ao Desenvolvimento Web.</p>
-  </footer>
-
-</body>
-</html>

@@ -1,0 +1,745 @@
+/* =========================================================
+   1. VARIÁVEIS E RESET (BOX MODEL)
+   ========================================================= */
+:root {
+  --bg-principal: #161026;
+  --bg-superficie: #231a3a;
+  --bg-elevado: #2f234d;
+  --lilas: #c8a8f8;
+  --lilas-suave: #ded0f5;
+  --dourado-pastel: #f7e3a1;
+  --dourado-hover: #faeec4;
+  --texto-principal: #f5f0fb;
+  --texto-secundario: #d5c7eb;
+  --borda: rgba(200, 168, 248, 0.25);
+  --sombra: 0 8px 24px rgba(8, 4, 18, 0.45);
+  --raio: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-principal);
+  background-image: radial-gradient(circle at top right, #2a1c4a 0%, #161026 55%);
+  color: var(--texto-principal);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   2. CABEÇALHO E NAVEGAÇÃO (FLEXBOX + POSITION STICKY)
+   ========================================================= */
+header {
+  text-align: center;
+  padding: 2.5rem 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+header h1 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--dourado-pastel);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+header > p {
+  color: var(--lilas-suave);
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* Menu acompanha a rolagem da página */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(22, 16, 38, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+  padding: 0.75rem 1rem;
+}
+
+/* Combinador descendente + Flexbox */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+nav a {
+  color: var(--texto-principal);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: var(--bg-elevado);
+  color: var(--dourado-pastel);
+  border-color: var(--borda);
+}
+
+nav a.ativo {
+  background-color: rgba(247, 227, 161, 0.14);
+  color: var(--dourado-pastel);
+  border-color: var(--dourado-pastel);
+}
+
+/* Foco visível para navegação via tecla Tab */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--dourado-pastel);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   3. CONTEÚDO PRINCIPAL, TIPOGRAFIA E PSEUDOELEMENTOS
+   ========================================================= */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+main > section {
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--sombra);
+}
+
+h2 {
+  font-family: "Cinzel", serif;
+  color: var(--dourado-pastel);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: 1rem;
+}
+
+/* Pseudoelemento decorativo antes dos títulos de seção */
+h2::before {
+  content: "✦ ";
+  color: var(--lilas);
+}
+
+h3 {
+  font-family: "Cinzel", serif;
+  color: var(--lilas);
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-family: "Cinzel", serif;
+  color: var(--dourado-pastel);
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+h5 {
+  color: var(--lilas);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1rem 0 0.4rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--texto-secundario);
+}
+
+main a {
+  color: var(--dourado-pastel);
+  text-underline-offset: 3px;
+}
+
+main a:hover {
+  color: var(--lilas);
+}
+
+/* Seletor de atributo + pseudoelemento para links externos */
+a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+
+/* Citação com pseudoelemento */
+blockquote {
+  position: relative;
+  background-color: var(--bg-elevado);
+  border-left: 4px solid var(--dourado-pastel);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  padding: 1.25rem 1.5rem 1.25rem 2.25rem;
+  margin: 1.25rem 0;
+  font-style: italic;
+  color: var(--texto-principal);
+}
+
+blockquote::before {
+  content: "“";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.6rem;
+  font-family: "Cinzel", serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--lilas);
+  opacity: 0.7;
+}
+
+dl {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+dt {
+  color: var(--dourado-pastel);
+  font-size: 1.05rem;
+}
+
+dd {
+  color: var(--texto-secundario);
+  padding-left: 1rem;
+  border-left: 2px solid var(--lilas);
+  margin-bottom: 0.5rem;
+}
+
+section ul {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+section li {
+  color: var(--texto-secundario);
+}
+
+section li strong {
+  color: var(--dourado-pastel);
+}
+
+/* =========================================================
+   4. CSS GRID (CATÁLOGO DE CARTAS E MÉTODOS)
+   ========================================================= */
+.grid-cartas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card-arcano {
+  position: relative; /* Referência para o selo posicionado */
+  background-color: var(--bg-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card-arcano:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado-pastel);
+}
+
+/* Posicionamento absoluto coerente: selo do Arcano sobre o cartão */
+.selo-arcano {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  background-color: var(--dourado-pastel);
+  color: var(--bg-principal);
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.card-arcano figure {
+  margin: 0.5rem 0 0.75rem;
+  text-align: center;
+}
+
+.card-arcano img {
+  width: 100%;
+  max-width: 210px;
+  margin: 0 auto 0.6rem;
+  border-radius: 10px;
+  border: 2px solid var(--dourado-pastel);
+}
+
+.card-arcano figcaption {
+  font-size: 0.85rem;
+  color: var(--lilas-suave);
+}
+
+.grid-metodos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-metodo {
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.75rem;
+  box-shadow: var(--sombra);
+}
+
+/* =========================================================
+   5. TABELA RESPONSIVA (CATÁLOGO)
+   ========================================================= */
+.tabela-responsiva {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+caption {
+  font-weight: 600;
+  color: var(--lilas-suave);
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+thead th {
+  background-color: var(--bg-elevado);
+  color: var(--dourado-pastel);
+  font-family: "Cinzel", serif;
+}
+
+tbody tr:hover {
+  background-color: rgba(200, 168, 248, 0.08);
+}
+
+/* =========================================================
+   6. FORMULÁRIO E BOTÕES (SELETORES DE ATRIBUTO + FLEXBOX)
+   ========================================================= */
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+legend {
+  font-family: "Cinzel", serif;
+  color: var(--dourado-pastel);
+  padding: 0 0.6rem;
+  font-weight: 700;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  color: var(--lilas-suave);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Seletores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input[required],
+select[required] {
+  border-left: 3px solid var(--dourado-pastel);
+}
+
+.grupo-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.opcao-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.opcao-item label {
+  font-weight: 400;
+  color: var(--texto-secundario);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--dourado-pastel);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.botoes-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button,
+.btn {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--dourado-pastel);
+  background-color: var(--dourado-pastel);
+  color: var(--bg-principal);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--dourado-hover);
+  transform: translateY(-2px);
+}
+
+button[type="reset"],
+.btn-secundario {
+  background-color: transparent;
+  color: var(--dourado-pastel);
+}
+
+button[type="reset"]:hover,
+.btn-secundario:hover {
+  background-color: rgba(247, 227, 161, 0.14);
+}
+
+audio {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0.75rem;
+}
+
+/* =========================================================
+   7. RODAPÉ
+   ========================================================= */
+footer {
+  background-color: #100b1c;
+  border-top: 1px solid var(--borda);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+  color: var(--lilas-suave);
+}
+
+/* =========================================================
+   8. RESPONSIVIDADE (360px A 1280px+)
+   ========================================================= */
+@media (max-width: 768px) {
+  main {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  main > section {
+    padding: 1.35rem;
+  }
+
+  nav ul {
+    gap: 0.45rem;
+  }
+
+  nav a {
+    font-size: 0.88rem;
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 1.75rem 1rem 1.25rem;
+  }
+
+  nav {
+    position: static; /* Libera altura útil da tela em celulares pequenos */
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav a {
+    display: block;
+    text-align: center;
+  }
+
+  .grid-cartas,
+  .grid-metodos {
+    grid-template-columns: 1fr;
+  }
+
+  .botoes-form {
+    flex-direction: column;
+  }
+
+  .botoes-form button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   9. ESTILO DE IMPRESSÃO (@media print)
+   ========================================================= */
+@media print {
+  nav,
+  audio,
+  button,
+  .botoes-form,
+  .sem-impressao {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  header,
+  main > section,
+  .card-arcano,
+  .card-metodo,
+  blockquote,
+  footer {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #999999 !important;
+    box-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  p,
+  li,
+  dt,
+  dd,
+  caption,
+  th,
+  td,
+  a {
+    color: #000000 !important;
+  }
+
+  .card-arcano,
+  main > section {
+    break-inside: avoid;
+  }
+}
+/* =========================================================
+   10. ORÁCULO VIRTUAL (tiragem.html)
+   ========================================================= */
+.mensagem-erro {
+  color: #ffb4c2;
+  background-color: rgba(255, 110, 140, 0.12);
+  border-left: 3px solid #ffb4c2;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.mensagem-erro.visivel {
+  display: block;
+}
+
+.status-leitura {
+  margin: 1.5rem 0 1rem;
+  font-weight: 600;
+  color: var(--dourado-pastel);
+}
+
+.mesa-cartas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.carta-virada {
+  width: 96px;
+  height: 152px;
+  border-radius: 12px;
+  border: 2px solid var(--dourado-pastel);
+  background: linear-gradient(145deg, #352559, #1b1230);
+  color: var(--dourado-pastel);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  box-shadow: var(--sombra);
+}
+
+.carta-virada::before {
+  content: "✦";
+  font-size: 1.6rem;
+  color: var(--lilas);
+}
+
+.carta-virada:hover:not(:disabled) {
+  transform: translateY(-8px);
+  background: linear-gradient(145deg, #473275, #241840);
+  border-color: var(--dourado-hover);
+}
+
+.carta-virada:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.carta-virada.escolhida {
+  border-color: var(--lilas);
+  background: rgba(200, 168, 248, 0.18);
+  color: var(--lilas-suave);
+}
+
+.resultado-tiragem {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.resumo-intencao {
+  grid-column: 1 / -1;
+  background-color: var(--bg-elevado);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--dourado-pastel);
+  border-radius: var(--raio);
+  padding: 1rem 1.25rem;
+}
+
+.posicao-carta {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lilas);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.arquetipo-tag {
+  display: inline-block;
+  background-color: rgba(200, 168, 248, 0.16);
+  color: var(--lilas-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.pergunta-reflexiva {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borda);
+  font-style: italic;
+  color: var(--dourado-pastel);
+}
+
+@media (max-width: 480px) {
+  .carta-virada {
+    width: 78px;
+    height: 126px;
+    font-size: 0.72rem;
+  }
+
+  .resultado-tiragem {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .resumo-intencao,
+  .arquetipo-tag,
+  .pergunta-reflexiva {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #999999 !important;
+  }
+}
