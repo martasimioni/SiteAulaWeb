@@ -679,10 +679,14 @@ footer p {
 }
 
 .resultado-tiragem {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  display: flex;
+  justify-content: center;
   margin-top: 1.5rem;
+}
+
+.resultado-tiragem .card-arcano {
+  width: 100%;
+  max-width: 460px;
 }
 
 .resumo-intencao {

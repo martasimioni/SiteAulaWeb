@@ -30,7 +30,7 @@
   <main>
     <section>
       <h2>Oráculo Virtual</h2>
-      <p>Realize uma tiragem virtual e utilize os arquétipos das cartas como espelhos para sua reflexão psicológica.</p>
+      <p>Realize uma tiragem simples de 1 carta e utilize o arquétipo revelado como espelho para sua reflexão psicológica.</p>
     </section>
 
     <section class="sem-impressao">
@@ -44,45 +44,27 @@
 
     <section id="oraculo">
       <h2>Realize sua Tiragem</h2>
+      <p class="sem-impressao">Mentalize sua questão, embaralhe os 22 Arcanos Maiores e escolha uma carta na mesa.</p>
 
-      <form id="form-oraculo" class="sem-impressao" novalidate>
-        <div class="campo">
-          <label for="intencao">Qual questão ou reflexão você traz para a mesa?</label>
-          <input
-            type="text"
-            id="intencao"
-            name="intencao"
-            placeholder="Ex: O que preciso observar no meu momento atual?"
-            required
-          >
-        </div>
+      <p id="mensagem-erro" class="mensagem-erro sem-impressao" role="alert" aria-live="polite"></p>
 
-        <div class="campo">
-          <label for="metodo">Escolha o método de tiragem:</label>
-          <select id="metodo" name="metodo" required>
-            <option value="">Selecione um método...</option>
-            <option value="1">Tiragem Simples (1 carta — Insight do momento)</option>
-            <option value="3">A Tríade Psíquica (3 cartas — Sombra, Ego e Self)</option>
-          </select>
-        </div>
-
-        <p id="mensagem-erro" class="mensagem-erro" role="alert" aria-live="polite"></p>
-
-        <div class="botoes-form">
-          <button type="submit" id="btn-preparar">Embaralhar e Preparar Mesa</button>
-          <button type="button" id="btn-reiniciar" class="btn-secundario">Nova Tiragem</button>
-        </div>
-      </form>
+      <div class="botoes-form sem-impressao">
+        <button type="button" id="btn-preparar">Embaralhar e Preparar Mesa</button>
+        <button type="button" id="btn-reiniciar" class="btn-secundario">Nova Tiragem</button>
+      </div>
 
       <div id="status-leitura" class="status-leitura" aria-live="polite"></div>
 
-      <!-- Mesa com as cartas viradas para o visitante escolher -->
+      <!-- Mesa com as 22 cartas viradas para o visitante escolher -->
       <div id="mesa-cartas" class="mesa-cartas sem-impressao"></div>
 
-      <!-- Resultado final com as cartas reveladas -->
+      <!-- Resultado final com a carta revelada -->
       <div id="resultado-tiragem" class="resultado-tiragem"></div>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Psicologia Analítica & Tarot. Todos os direitos reservados. Desenvolvido por Marta, para a disciplina de Introdução ao Desenvolvimento Web.</p>
+  </footer>
+</body>
+</html>
