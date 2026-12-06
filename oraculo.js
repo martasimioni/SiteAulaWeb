@@ -94,7 +94,7 @@ const arcanos = [
     numero: "X",
     nome: "A Roda da Fortuna",
     arquetipo: "Sincronicidade e Ciclos",
-    imagem: "imagens/10_arodadafortuna.webp",
+    imagem: "imagens/10_rodadafortuna.webp",
     alt: "Carta A Roda da Fortuna do Tarot Rider-Waite",
     significado: "Lembra que a vida se move em ciclos constantes; nem toda mudança está sob controle, mas sua postura diante dela está.",
     reflexao: "Que padrão repetitivo você consegue reconhecer agora para responder de forma diferente?"
@@ -103,7 +103,7 @@ const arcanos = [
     numero: "XI",
     nome: "A Justiça",
     arquetipo: "Consciência e Equidade",
-    imagem: "imagens/11_ajustica.webp",
+    imagem: "imagens/11_justica.webp",
     alt: "Carta A Justiça do Tarot Rider-Waite",
     significado: "Simboliza clareza, integridade, responsabilidade pelas próprias escolhas e busca por equilíbrio verdadeiro.",
     reflexao: "Em que ponto dessa situação vale olhar com mais honestidade e menos autoengano?"
@@ -130,7 +130,7 @@ const arcanos = [
     numero: "XIV",
     nome: "A Temperança",
     arquetipo: "Alquimia Psíquica / Função Transcendente",
-    imagem: "imagens/14_atemperanca.webp",
+    imagem: "imagens/14_temperanca.webp",
     alt: "Carta A Temperança do Tarot Rider-Waite",
     significado: "Representa moderação, síntese de opostos e cura gradual através do equilíbrio e da paciência.",
     reflexao: "Quais extremos na sua vida atual precisam encontrar um ponto de encontro mais saudável?"

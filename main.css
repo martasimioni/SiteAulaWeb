@@ -110,11 +110,11 @@ nav a.ativo {
 }
 
 /* Foco visível para navegação via tecla Tab */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
   outline: 3px solid var(--dourado-pastel);
   outline-offset: 3px;
 }
@@ -689,15 +689,6 @@ footer p {
   max-width: 460px;
 }
 
-.resumo-intencao {
-  grid-column: 1 / -1;
-  background-color: var(--bg-elevado);
-  border: 1px solid var(--borda);
-  border-left: 4px solid var(--dourado-pastel);
-  border-radius: var(--raio);
-  padding: 1rem 1.25rem;
-}
-
 .posicao-carta {
   font-size: 0.85rem;
   text-transform: uppercase;
@@ -732,14 +723,9 @@ footer p {
     height: 126px;
     font-size: 0.72rem;
   }
-
-  .resultado-tiragem {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media print {
-  .resumo-intencao,
   .arquetipo-tag,
   .pergunta-reflexiva {
     background: #ffffff !important;
