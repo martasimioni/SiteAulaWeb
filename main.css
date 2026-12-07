@@ -262,7 +262,6 @@ section li strong {
 }
 
 .card-arcano {
-  position: relative; /* Referência para o selo posicionado */
   background-color: var(--bg-elevado);
   border: 1px solid var(--borda);
   border-radius: var(--raio);

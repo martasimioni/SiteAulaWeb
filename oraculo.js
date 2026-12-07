@@ -239,10 +239,6 @@ const renderizarCartaRevelada = (arcano) => {
   const card = document.createElement("article");
   card.classList.add("card-arcano");
 
-  const selo = document.createElement("span");
-  selo.classList.add("selo-arcano");
-  selo.textContent = arcano.numero;
-
   const posicao = document.createElement("p");
   posicao.classList.add("posicao-carta");
   posicao.textContent = "Tiragem Simples — Arcano Revelado";
@@ -267,7 +263,7 @@ const renderizarCartaRevelada = (arcano) => {
   reflexao.classList.add("pergunta-reflexiva");
   reflexao.textContent = `Reflexão: ${arcano.reflexao}`;
 
-  card.append(selo, posicao, titulo, tagArquetipo, figure, significado, reflexao);
+  card.append(posicao, titulo, tagArquetipo, figure, significado, reflexao);
   resultadoTiragem.appendChild(card);
 
   // Leva o olhar do visitante diretamente para a carta revelada
