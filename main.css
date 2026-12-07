@@ -26,6 +26,7 @@ body {
   font-family: "Plus Jakarta Sans", sans-serif;
   background-color: var(--bg-principal);
   background-image: radial-gradient(circle at top right, #2a1c4a 0%, #161026 55%);
+  background-attachment: fixed;
   color: var(--texto-principal);
   line-height: 1.7;
   min-height: 100vh;
