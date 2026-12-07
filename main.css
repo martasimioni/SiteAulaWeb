@@ -304,11 +304,6 @@ section li strong {
   border: 2px solid var(--dourado-pastel);
 }
 
-.card-arcano figcaption {
-  font-size: 0.85rem;
-  color: var(--lilas-suave);
-}
-
 .grid-metodos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
