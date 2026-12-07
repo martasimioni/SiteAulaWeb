@@ -516,6 +516,86 @@ footer p {
   }
 }
 
+/* Tabela de Estruturas da Psique em formato de cartões no celular */
+@media screen and (max-width: 680px) {
+  .tabela-responsiva {
+    overflow-x: visible;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  table,
+  caption,
+  tbody,
+  tr,
+  tbody th,
+  tbody td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    background-color: var(--bg-elevado);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  tbody tr:hover {
+    background-color: var(--bg-elevado);
+    border-color: var(--dourado-pastel);
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.35rem 0;
+    border-bottom: none;
+    text-align: left;
+  }
+
+  tbody th {
+    color: var(--dourado-pastel);
+    font-family: "Cinzel", serif;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  tbody th::before {
+    content: "Arcano ";
+  }
+
+  tbody td::before {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--lilas);
+    margin-bottom: 0.15rem;
+  }
+
+  tbody td:nth-of-type(1)::before {
+    content: "Arcano Maior";
+  }
+
+  tbody td:nth-of-type(2)::before {
+    content: "Arquétipo Junguiano";
+  }
+
+  tbody td:nth-of-type(3)::before {
+    content: "Representação Psicológica";
+  }
+}
+
 @media (max-width: 480px) {
   header {
     padding: 1.75rem 1rem 1.25rem;
