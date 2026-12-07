@@ -89,9 +89,11 @@ const validarInscricao = (evento) => {
   formInscricao.reset();
 };
 
+const btnLimpar = formInscricao.querySelector('button[type="reset"]');
+
 formInscricao.addEventListener("submit", validarInscricao);
 
-formInscricao.addEventListener("reset", () => {
+btnLimpar.addEventListener("click", () => {
   limparErro();
   confirmacaoInscricao.hidden = true;
   confirmacaoInscricao.innerHTML = "";
