@@ -808,3 +808,144 @@ footer p {
     border-color: #999999 !important;
   }
 }
+/* =========================================================
+   11. MELHORIAS DE UX (ANIMAÇÃO, BUSCA, TOPO E CONFIRMAÇÃO)
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Animação suave ao revelar a carta no Oráculo Virtual */
+@keyframes revelarCarta {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.resultado-tiragem .card-arcano {
+  animation: revelarCarta 0.45s ease-out;
+}
+
+/* Campo de busca no Catálogo */
+input[type="search"] {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.barra-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.campo-busca-linha {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.campo-busca-linha input[type="search"] {
+  flex: 1;
+}
+
+.contador-busca {
+  font-size: 0.9rem;
+  color: var(--lilas-suave);
+  margin-bottom: 0;
+}
+
+.sem-resultados {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  background-color: var(--bg-elevado);
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  color: var(--dourado-pastel);
+}
+
+/* Botão flutuante Voltar ao Topo */
+.btn-topo {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  padding: 0.7rem 1.15rem;
+  box-shadow: var(--sombra);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+.btn-topo.visivel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Cartão de confirmação do formulário de inscrição */
+.mensagem-sucesso {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--raio);
+  background-color: rgba(143, 227, 178, 0.12);
+  border: 1px solid rgba(143, 227, 178, 0.45);
+  border-left: 4px solid #8fe3b2;
+  color: var(--texto-principal);
+}
+
+.mensagem-sucesso h3 {
+  color: #8fe3b2;
+  margin-bottom: 0.5rem;
+}
+
+.mensagem-sucesso p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .campo-busca-linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-topo {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.6rem 0.95rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media print {
+  .btn-topo {
+    display: none !important;
+  }
+
+  .mensagem-sucesso {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #999999 !important;
+  }
+
+  .mensagem-sucesso h3 {
+    color: #000000 !important;
+  }
+}

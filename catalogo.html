@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
+  <script src="catalogo.js" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>O Diário Místico - Catálogo</title>
 </head>
 <body>
@@ -43,6 +45,14 @@
 
     <section>
       <h3>Catálogo de Cartas</h3>
+        <div class="barra-busca sem-impressao">
+          <label for="busca-arcano">Filtrar cartas por número, nome ou palavra-chave:</label>
+            <div class="campo-busca-linha">
+              <input type="search" id="busca-arcano" placeholder="Ex: Mago, intuição, sombra, 15...">
+              <button type="button" id="btn-limpar-busca" class="btn-secundario">Limpar</button>
+          </div>
+          <p id="contador-busca" class="contador-busca" aria-live="polite">Exibindo 22 de 22 cartas</p>
+        </div>
 
       <div class="grid-cartas">
         <article class="card-arcano">
@@ -243,6 +253,7 @@
           <p>O Mundo simboliza a realização, a integração e a plenitude. Ele nos lembra da importância de celebrar nossas conquistas e de reconhecer o crescimento pessoal que alcançamos ao longo de nossa jornada.</p>
         </article>
       </div>
+      <p id="sem-resultados" class="sem-resultados" hidden>Nenhum Arcano encontrado para essa busca. Tente outra palavra-chave.</p>
     </section>
 
 <section>
@@ -403,5 +414,6 @@
   <footer>
     <p>&copy; 2026 Psicologia Analítica & Tarot. Todos os direitos reservados. Desenvolvido por Marta, para a disciplina de Introdução ao Desenvolvimento Web.</p>
   </footer>
+  <button type="button" id="btn-topo" class="btn-topo sem-impressao" aria-label="Voltar ao topo da página">↑ Topo</button>
 </body>
 </html>
