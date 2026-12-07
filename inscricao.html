@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
+  <script src="inscricao.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>O Diário Místico - Inscrição</title>
 </head>
@@ -32,7 +33,7 @@
       <h2>Inscrição no Grupo de Estudos</h2>
       <p>Preencha o formulário abaixo para se inscrever no nosso grupo de estudos sobre Psicologia Analítica e Tarot.</p>
 
-      <form action="#" method="post">
+      <form id="form-inscricao" action="#" method="post" novalidate>
         <fieldset>
           <legend>Dados Pessoais</legend>
 
@@ -107,6 +108,8 @@
           </div>
         </fieldset>
 
+        <p id="erro-inscricao" class="mensagem-erro sem-impressao" role="alert" aria-live="polite"></p>
+
         <div class="botoes-form sem-impressao">
           <button type="submit">Confirmar Inscrição</button>
           <button type="reset">Limpar Formulário</button>
@@ -114,6 +117,7 @@
 
         <p class="sem-impressao"><small>Dica: Você também pode pressionar <code>Enter</code> no seu teclado para enviar os dados.</small></p>
       </form>
+      <div id="confirmacao-inscricao" class="mensagem-sucesso" aria-live="polite" hidden></div>
     </section>
   </main>
 
